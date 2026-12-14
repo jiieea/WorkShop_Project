@@ -16,4 +16,9 @@ export class AppController {
       phone: user.phone,
     }
   }
+
+  @Get()
+  hello() {
+    return 'Hello World!';
+  }
 }
