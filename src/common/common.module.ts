@@ -17,7 +17,8 @@ import { SupabaseModule } from '../supabase/supabase.module.js';
     }),
     PrismaModule,
     AuthModule,
-    SupabaseModule
+    SupabaseModule,
   ],
+  exports: [AuthModule],
 })
 export class CommonModule {}

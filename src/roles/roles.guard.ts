@@ -9,7 +9,7 @@ export class RolesGuard implements CanActivate {
     context: ExecutionContext,
   ): boolean | Promise<boolean> | Observable<boolean> {
     const req = context.switchToHttp().getRequest();
-    const roles = this.reflector.get<Role[]>('roles', req.getHandler());
+    const roles = this.reflector.get<Role[]>('roles', context.getHandler());
     if (!roles) return true;
     return roles.includes(req.user.role);
   }

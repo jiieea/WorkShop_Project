@@ -1,0 +1,33 @@
+@api = http://localhost:3000
+@sb  = https://bhcacafscxhscxgmajoc.supabase.co
+
+### 1. Sign in
+POST {{sb}}/auth/v1/token?grant_type=password
+apikey: {{key}}
+Content-Type: application/json
+
+{
+  "email": "test@gmail.com",
+  "password": "user123"
+}
+
+> {%
+  client.global.set("token", response.body.access_token);
+  client.global.set("refresh", response.body.refresh_token);
+%}
+
+###2. Get User
+GET {{api}}/me
+apike: {{key}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+
+###3.  Sign UP
+POST {{api}}/auth/signup
+Content-Type: application/json
+
+{
+  "email": "yera_constantine@gmail.com",
+  "password": "yera150105"
+}

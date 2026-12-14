@@ -1,16 +1,20 @@
-import { Reflector } from '@nestjs/core';
 import { createParamDecorator } from '@nestjs/common';
+import { Role } from '../generated/prisma/enums.js';
 
 export interface AuthUser {
   id: string;
   name: string | null;
   email: string | null;
-  phone: string | null;
-  role: 'user' | 'admin';
+  phone: number | null;
+  role: Role;
+  createdAt: Date;
 }
 
-export const CurrentUser = createParamDecorator(
-  (data: keyof AuthUser | undefined , context) => {
-    return context.switchToHttp().getRequest().user;
-  }
-)
+export const CurrentUser = createParamDecorator<keyof AuthUser | undefined>(
+  (data, context) => {
+    const request = context.switchToHttp().getRequest<{
+      user?: AuthUser;
+    }>();
+    return data ? request.user?.[data] : request.user;
+  },
+);

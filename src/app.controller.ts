@@ -2,13 +2,15 @@ import { Controller, Get, UseGuards } from '@nestjs/common';
 import { AppService } from './app.service.js';
 import { RolesGuard } from './roles/roles.guard.js';
 import * as authDecorator from './auth/auth.decorator.js';
+import { CurrentUser } from './auth/auth.decorator.js';
+import { AuthGuard } from './auth/auth.guard.js';
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get('me')
-  @UseGuards(RolesGuard)
-  getHello(@authDecorator.CurrentUser() user: authDecorator.AuthUser) {
+  @UseGuards(AuthGuard, RolesGuard)
+  getHello(@CurrentUser() user: authDecorator.AuthUser) {
     return {
       id: user.id,
       name: user.name,
