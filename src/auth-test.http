@@ -7,8 +7,8 @@ apikey: {{key}}
 Content-Type: application/json
 
 {
-  "email": "test@gmail.com",
-  "password": "user123"
+  "email": "seigneur.noir15@gmail.com",
+  "password": "yves123"
 }
 
 > {%
@@ -16,9 +16,21 @@ Content-Type: application/json
   client.global.set("refresh", response.body.refresh_token);
 %}
 
+
+### Wrong Password
+POST {{sb}}/auth/v1/token?grant_type=password
+apikey: {{key}}
+Content-Type: application/json
+
+{
+  "email": "seigneur.noir15@gmail.com",
+  "password": "Prikitiw"
+}
+
+
 ###2. Get User
 GET {{api}}/me
-apike: {{key}}
+apikey: {{key}}
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
@@ -28,6 +40,23 @@ POST {{api}}/auth/signup
 Content-Type: application/json
 
 {
-  "email": "yera_constantine@gmail.com",
-  "password": "yera150105"
+  "email": "seigneur.noir15@gmail.com",
+  "password": "yves123"
 }
+
+###4. update User data
+PATCH {{api}}/auth/update
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Yves Constantine"
+}
+
+
+### 5. Log out (this session only)
+POST {{sb}}/auth/v1/logout?scope=local
+apikey: {{key}}
+Authorization: Bearer {{token}}
+
+
