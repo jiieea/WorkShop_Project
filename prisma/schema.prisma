@@ -24,3 +24,18 @@ model Profile {
   role      Role
   createdAt DateTime @default(now())
 }
+
+enum STATUS {
+  published
+  drafted
+}
+
+model Events {
+  id          String   @id @db.Uuid
+  nameEvent   String
+  category    String
+  date        DateTime
+  description String
+  poster      String?
+  status      STATUS   @default(published)
+}
