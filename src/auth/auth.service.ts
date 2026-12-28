@@ -1,6 +1,6 @@
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { SupabaseService } from '../supabase/supabase.service.js';
-import { UpdateUserDto } from '../models/user.model.js';
+import { CreateUserDto, UpdateUserDto } from '../models/user.model.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { Role } from '../generated/prisma/enums.js';
 import { AuthUser } from './auth.decorator.js';
@@ -16,9 +16,13 @@ export class AuthService {
   ) {}
 
   async signUp(email: string, password: string) {
+    const existEmail = await this.prismaService.profile.count({
+      where: { email: email },
+    });
+    if (existEmail) throw new BadRequestException('email already exist');
     const { data, error } = await this.supabaseService.client.auth.signUp({
       email: email.trim(),
-      password,
+      password: password,
     });
 
     if (error) throw new BadRequestException(error.message);
@@ -42,16 +46,15 @@ export class AuthService {
   }
 
   //   update function
-  async update(
-    updateDto: UpdateUserDto,
-    accessToken: string,
-    user: AuthUser,
-  ) {
+  async update(updateDto: UpdateUserDto, accessToken: string, user: AuthUser) {
     const { name, phone } = updateDto;
-    const updatedUser = await this.supabaseService.updateCurrentUser(accessToken, {
-      ...(phone !== undefined && { phone }),
-      ...(name !== undefined && { data: { name } }),
-    });
+    const updatedUser = await this.supabaseService.updateCurrentUser(
+      accessToken,
+      {
+        ...(phone !== undefined && { phone }),
+        ...(name !== undefined && { data: { name } }),
+      },
+    );
 
     if (name !== undefined) {
       await this.prismaService.profile.upsert({

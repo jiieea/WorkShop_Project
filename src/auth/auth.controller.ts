@@ -16,11 +16,8 @@ import { CurrentUser } from './auth.decorator.js';
 import type { AuthUser } from './auth.decorator.js';
 import { WINSTON_MODULE_PROVIDER } from 'nest-winston';
 import { Logger } from 'winston';
-
-interface SignUpBody {
-  email?: unknown;
-  password?: unknown;
-}
+import { CreateUserDto } from '../models/user.model.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 interface UpdateBody {
   name?: string;
@@ -37,7 +34,11 @@ export class AuthController {
   // signUp endpoint
   @Post('signup')
   @HttpCode(HttpStatus.CREATED)
-  signUp(@Body() body: SignUpBody) {
+  async signUp(@Body() body: CreateUserDto) {
+
+    if (existEmail) {
+      return('Email already exists');
+    }
     if (typeof body?.email !== 'string' || !body.email.trim()) {
       throw new BadRequestException('An email is required');
     }

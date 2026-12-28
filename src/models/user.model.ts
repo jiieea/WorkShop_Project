@@ -5,3 +5,9 @@ export class UpdateUserDto {
   @IsString() @IsOptional() phone?: string;
 }
 
+export  class CreateUserDto {
+  @IsString() @IsOptional() email?: string;
+  @IsString() @IsOptional() password?: string;
+}
+
+

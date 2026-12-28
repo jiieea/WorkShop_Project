@@ -7,8 +7,8 @@ apikey: {{key}}
 Content-Type: application/json
 
 {
-  "email": "seigneur.noir15@gmail.com",
-  "password": "yves123"
+  "email": "slthandzky@gmail.com",
+  "password": "123123"
 }
 
 > {%
@@ -40,8 +40,8 @@ POST {{api}}/auth/signup
 Content-Type: application/json
 
 {
-  "email": "seigneur.noir15@gmail.com",
-  "password": "yves123"
+  "email": "slthandzky@gmail.com",
+  "password": "123123"
 }
 
 ###4. update User data
@@ -50,7 +50,7 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "name": "Yves Constantine"
+  "name": "Sulthan Dzaky"
 }
 
 
