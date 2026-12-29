@@ -16,8 +16,10 @@ export class AuthService {
   ) {}
 
   async signUp(email: string, password: string) {
+    const normalizeEmail = email.trim().toLowerCase();
+
     const existEmail = await this.prismaService.profile.count({
-      where: { email: email },
+      where: { email: { equals: normalizeEmail, mode: 'insensitive' } },
     });
     if (existEmail) throw new BadRequestException('email already exist');
     const { data, error } = await this.supabaseService.client.auth.signUp({
@@ -28,6 +30,9 @@ export class AuthService {
     if (error) throw new BadRequestException(error.message);
     if (!data.user)
       throw new BadRequestException('Supabase did not return a user');
+
+    if (data.user.identities?.length === 0)
+      throw new BadRequestException('Email already exists');
 
     return {
       user: {

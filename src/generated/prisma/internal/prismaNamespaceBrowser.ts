@@ -51,7 +51,9 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Profile: 'Profile'
+  Profile: 'Profile',
+  Events: 'Events',
+  TICKETTYPES: 'TICKETTYPES'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -80,6 +82,33 @@ export const ProfileScalarFieldEnum = {
 } as const
 
 export type ProfileScalarFieldEnum = (typeof ProfileScalarFieldEnum)[keyof typeof ProfileScalarFieldEnum]
+
+
+export const EventsScalarFieldEnum = {
+  id: 'id',
+  nameEvent: 'nameEvent',
+  category: 'category',
+  date: 'date',
+  description: 'description',
+  poster: 'poster',
+  status: 'status'
+} as const
+
+export type EventsScalarFieldEnum = (typeof EventsScalarFieldEnum)[keyof typeof EventsScalarFieldEnum]
+
+
+export const TICKETTYPESScalarFieldEnum = {
+  id: 'id',
+  eventsId: 'eventsId',
+  name: 'name',
+  price: 'price',
+  quota: 'quota',
+  sold: 'sold',
+  SaleStart: 'SaleStart',
+  SaleEnd: 'SaleEnd'
+} as const
+
+export type TICKETTYPESScalarFieldEnum = (typeof TICKETTYPESScalarFieldEnum)[keyof typeof TICKETTYPESScalarFieldEnum]
 
 
 export const SortOrder = {

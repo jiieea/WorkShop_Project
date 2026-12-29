@@ -46,3 +46,13 @@ export { Prisma }
  * 
  */
 export type Profile = Prisma.ProfileModel
+/**
+ * Model Events
+ * 
+ */
+export type Events = Prisma.EventsModel
+/**
+ * Model TICKETTYPES
+ * 
+ */
+export type TICKETTYPES = Prisma.TICKETTYPESModel

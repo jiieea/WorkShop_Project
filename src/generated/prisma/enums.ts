@@ -9,6 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
+export const STATUS = {
+  published: 'published',
+  drafted: 'drafted'
+} as const
+
+export type STATUS = (typeof STATUS)[keyof typeof STATUS]
+
+
 export const Role = {
   User: 'User',
   Admin: 'Admin'

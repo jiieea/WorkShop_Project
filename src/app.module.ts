@@ -7,8 +7,8 @@ import { PrismaService } from './prisma/prisma.service.js';
 import { EventsModule } from './events/events.module.js';
 
 @Module({
-  imports: [CommonModule, EventsModule],
+  imports: [CommonModule],
   controllers: [AppController],
-  providers: [AppService , PrismaService , SupabaseService],
+  providers: [AppService],
 })
 export class AppModule {}

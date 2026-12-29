@@ -35,14 +35,9 @@ export class AuthController {
   @Post('signup')
   @HttpCode(HttpStatus.CREATED)
   async signUp(@Body() body: CreateUserDto) {
-
-    if (existEmail) {
-      return('Email already exists');
-    }
     if (typeof body?.email !== 'string' || !body.email.trim()) {
       throw new BadRequestException('An email is required');
     }
-
     if (typeof body.password !== 'string' || !body.password) {
       throw new BadRequestException('A password is required');
     }
