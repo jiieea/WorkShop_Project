@@ -60,3 +60,46 @@ apikey: {{key}}
 Authorization: Bearer {{token}}
 
 
+### Post new Events
+POST {{api}}/events/create
+apikey: {{key}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nameEvent": "Building POS Project with NextJs",
+  "category": "Workshop",
+  "date": "2027-02-19T09:00:00.000Z",
+  "description": "Diving into nextjs",
+  "poster": "",
+  "status": "published"
+}
+
+> {%
+    client.global.set("id" , response.body.id);
+ %}
+###
+
+### Get Event by id
+GET {{api}}/events/{{id}}
+apikey: {{api}}
+Content-Type: application/json
+###
+
+### Add TicketType
+POST {{api}}/events/ticket/{{id}}
+apikey: {{api}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Regular",
+  "price": 75000,
+  "quota": 20,
+  "sold": 0,
+  "SaleStart": "2027-02-19T09:00:00.000Z",
+  "SaleEnd": "2027-02-21T09:00:00.000Z"
+}
+
+
+

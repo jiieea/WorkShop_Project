@@ -1,30 +1,13 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
-import type { STATUS } from '../generated/prisma/enums.js';
-
-export type EventInput = {
-  nameEvent: string;
-  category: string;
-  date: Date;
-  description: string;
-  poster?: string | null;
-  status?: STATUS;
-};
-
-export type TicketInput = {
-  name: 'Regular' | 'VIP';
-  price: number;
-  quota: number;
-  SaleStart: Date;
-  SaleEnd: Date;
-};
+import type { CreateEventDto, UpdateEventDto, CreateTicketTypeDto, UpdateTicketTypeDto } from '../models/events.model.js';
 
 @Injectable()
 export class EventsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  create(data: EventInput) {
+  create(data: CreateEventDto) {
     return this.prisma.events.create({ data: { ...data, id: randomUUID() } });
   }
 
@@ -41,7 +24,7 @@ export class EventsService {
     return event;
   }
 
-  async update(id: string, data: Partial<EventInput>) {
+  async update(id: string, data: UpdateEventDto) {
     await this.findOne(id);
     return this.prisma.events.update({ where: { id }, data });
   }
@@ -55,7 +38,7 @@ export class EventsService {
     });
   }
 
-  async createTicket(eventId: string, data: TicketInput) {
+  async createTicket(eventId: string, data: CreateTicketTypeDto) {
     this.validateTicket(data);
     await this.findOne(eventId);
     return this.prisma.tICKETTYPES.create({
@@ -76,7 +59,7 @@ export class EventsService {
     return ticket;
   }
 
-  async updateTicket(eventId: string, ticketId: number, data: Partial<TicketInput>) {
+  async updateTicket(eventId: string, ticketId: number, data: UpdateTicketTypeDto) {
     const current = await this.findTicket(eventId, ticketId);
     this.validateTicket({ ...current, ...data });
     return this.prisma.tICKETTYPES.update({
@@ -107,3 +90,4 @@ export class EventsService {
     }
   }
 }
+

@@ -9,6 +9,6 @@ import { EventsModule } from './events/events.module.js';
 @Module({
   imports: [CommonModule],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, SupabaseService, PrismaService],
 })
 export class AppModule {}
