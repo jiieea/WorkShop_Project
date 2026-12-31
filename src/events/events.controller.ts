@@ -7,6 +7,7 @@ import {
   Get,
   Post,
   UseGuards,
+  ValidationPipe,
 } from '@nestjs/common';
 import { EventsService } from './events.service.js';
 import { AuthGuard } from '../auth/auth.guard.js';
@@ -40,9 +41,10 @@ export class EventsController {
   @UseGuards(AuthGuard, RolesGuard)
   @Roles('Admin')
   async ticket(
-    @Body() data: CreateTicketTypeDto,
+    @Body(new ValidationPipe({ transform: true })) data: CreateTicketTypeDto,
     @Param('ticketId') ticketId: string,
   ) {
     return this.events.createTicket(ticketId, data);
   }
 }
+
