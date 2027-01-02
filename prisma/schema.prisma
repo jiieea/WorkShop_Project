@@ -11,6 +11,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum STATUS {
+  published
+  drafted
+}
+
 enum Role {
   User
   Admin
@@ -23,4 +28,29 @@ model Profile {
   phone     Int?
   role      Role
   createdAt DateTime @default(now())
+}
+
+model Events {
+  id          String        @id @db.Uuid
+  nameEvent   String
+  category    String
+  date        DateTime
+  description String
+  poster      String?
+  ticketTypes TICKETTYPES[]
+  status      STATUS        @default(published)
+}
+
+model TICKETTYPES {
+  id        Int      @id @default(autoincrement())
+  events    Events?  @relation(fields: [eventsId], references: [id])
+  eventsId  String?  @db.Uuid
+  name      String
+  price     Int
+  quota     Int
+  sold      Int
+  SaleStart DateTime
+  SaleEnd   DateTime
+
+  @@map("TicketTypes")
 }

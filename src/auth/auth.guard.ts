@@ -36,8 +36,11 @@ export class AuthGuard implements CanActivate {
       where: { id: data.user?.id },
     });
 
-    request.user = { ...profile, email: data.user?.email };
-
+    request.user = {
+      ...profile,
+      id: data.user.id,
+      email: data.user.email ?? null,
+    };
     return true;
   }
 }

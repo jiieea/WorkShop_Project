@@ -4,10 +4,11 @@ import { AppService } from './app.service.js';
 import { CommonModule } from './common/common.module.js';
 import { SupabaseService } from './supabase/supabase.service.js';
 import { PrismaService } from './prisma/prisma.service.js';
+import { EventsModule } from './events/events.module.js';
 
 @Module({
   imports: [CommonModule],
   controllers: [AppController],
-  providers: [AppService , PrismaService , SupabaseService],
+  providers: [AppService, SupabaseService, PrismaService],
 })
 export class AppModule {}

@@ -5,6 +5,7 @@ import { WinstonModule } from 'nest-winston';
 import { PrismaModule } from '../prisma/prisma.module.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { SupabaseModule } from '../supabase/supabase.module.js';
+import { EventsModule } from '../events/events.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -18,6 +19,7 @@ import { SupabaseModule } from '../supabase/supabase.module.js';
     PrismaModule,
     AuthModule,
     SupabaseModule,
+    EventsModule
   ],
   exports: [AuthModule],
 })
