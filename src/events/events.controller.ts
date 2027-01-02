@@ -6,6 +6,7 @@ import {
   Param,
   Get,
   Post,
+  Patch,
   UseGuards,
   ValidationPipe,
 } from '@nestjs/common';
@@ -13,7 +14,7 @@ import { EventsService } from './events.service.js';
 import { AuthGuard } from '../auth/auth.guard.js';
 import { RolesGuard } from '../roles/roles.guard.js';
 import { Roles } from '../roles/roles.decorator.js';
-import { CreateEventDto, CreateTicketTypeDto } from '../models/events.model.js';
+import { CreateEventDto, CreateTicketTypeDto, UpdateEventDto } from '../models/events.model.js';
 
 @Controller('events')
 export class EventsController {
@@ -27,7 +28,6 @@ export class EventsController {
   async create(@Body() createEventDto: CreateEventDto) {
     return this.events.create(createEventDto);
   }
-
   // get event
   @Get(':id')
   @HttpCode(HttpStatus.OK)
@@ -46,5 +46,19 @@ export class EventsController {
   ) {
     return this.events.createTicket(ticketId, data);
   }
-}
 
+  //   List events
+  @Get()
+  @HttpCode(HttpStatus.OK)
+  async getAll() {
+    return this.events.findAll();
+  }
+
+  @Patch(':ticketId')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles('Admin')
+  async update(@Param('ticketId') ticketId: string , @Body() updateEventDto: UpdateEventDto) {
+    return this.events.update(ticketId , updateEventDto)
+  }
+}

@@ -6,15 +6,12 @@ import type { CreateEventDto, UpdateEventDto, CreateTicketTypeDto, UpdateTicketT
 @Injectable()
 export class EventsService {
   constructor(private readonly prisma: PrismaService) {}
-
   create(data: CreateEventDto) {
     return this.prisma.events.create({ data: { ...data, id: randomUUID() } });
   }
-
   findAll() {
     return this.prisma.events.findMany({ include: { ticketTypes: true } });
   }
-
   async findOne(id: string) {
     const event = await this.prisma.events.findUnique({
       where: { id },
@@ -23,12 +20,10 @@ export class EventsService {
     if (!event) throw new NotFoundException('Event not found');
     return event;
   }
-
   async update(id: string, data: UpdateEventDto) {
     await this.findOne(id);
     return this.prisma.events.update({ where: { id }, data });
   }
-
   async remove(id: string) {
     return this.prisma.$transaction(async (tx) => {
       const event = await tx.events.findUnique({ where: { id } });
@@ -37,7 +32,6 @@ export class EventsService {
       return tx.events.delete({ where: { id } });
     });
   }
-
   async createTicket(eventId: string, data: CreateTicketTypeDto) {
     this.validateTicket(data);
     await this.findOne(eventId);
@@ -45,12 +39,10 @@ export class EventsService {
       data: { ...data, eventsId: eventId, sold: 0 },
     });
   }
-
   async listTickets(eventId: string) {
-    await this.findOne(eventId);
+    await this.findOne(eventId); // dapetin data satu event by id-nya
     return this.prisma.tICKETTYPES.findMany({ where: { eventsId: eventId } });
   }
-
   async findTicket(eventId: string, ticketId: number) {
     const ticket = await this.prisma.tICKETTYPES.findFirst({
       where: { id: ticketId, eventsId: eventId },
@@ -58,7 +50,6 @@ export class EventsService {
     if (!ticket) throw new NotFoundException('Ticket type not found');
     return ticket;
   }
-
   async updateTicket(eventId: string, ticketId: number, data: UpdateTicketTypeDto) {
     const current = await this.findTicket(eventId, ticketId);
     this.validateTicket({ ...current, ...data });

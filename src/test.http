@@ -67,10 +67,10 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "nameEvent": "Building POS Project with NextJs",
+  "nameEvent": "Webinar : Product Engineering 505 : Bangun applikasi dengan AI",
   "category": "Workshop",
-  "date": "2027-02-19T09:00:00.000Z",
-  "description": "Diving into nextjs",
+  "date": "2027-01-15T09:00:00.000Z",
+  "description": "Bikin Applikasi bukan sekadar pakai AI! , Kenali lebih jauh Product Engineering melalui webinar ini",
   "poster": "",
   "status": "published"
 }
@@ -102,4 +102,59 @@ Authorization: Bearer {{token}}
 }
 
 
+### GET ticket type
+GET {{api}}/events/admin/event/774e077e-a41a-43bf-86e8-4f7a841ce75f
+apikey: {{key}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
 
+
+### update ticket type
+PATCH {{api}}/
+
+
+
+### Planned CRUD routes — these requests require the corresponding controller routes
+
+### List events
+GET {{api}}/events
+apikey: {{key}}
+
+
+### Update event
+PATCH {{api}}/events/{{id}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nameEvent": "Building POS Project with Next.js",
+  "status": "drafted"
+}
+
+### List ticket types for an event
+GET {{api}}/events/{{id}}/tickets
+Authorization: Bearer {{token}}
+
+### Get ticket type for an event
+GET {{api}}/events/{{id}}/tickets/{{ticketId}}
+Authorization: Bearer {{token}}
+
+### Update ticket type
+PATCH {{api}}/events/{{id}}/tickets/{{ticketId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "price": 80000,
+  "quota": 25,
+  "SaleStart": "2027-02-19T09:00:00.000Z",
+  "SaleEnd": "2027-02-21T09:00:00.000Z"
+}
+
+### Delete ticket type
+DELETE {{api}}/events/{{id}}/tickets/{{ticketId}}
+Authorization: Bearer {{token}}
+
+### Delete event
+DELETE {{api}}/events/{{id}}
+Authorization: Bearer {{token}}
